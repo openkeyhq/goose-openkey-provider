@@ -1,0 +1,36 @@
+{
+  "name": "openkey",
+  "engine": "openai",
+  "display_name": "OpenKey",
+  "description": "Models from OpenAI, Anthropic, Google, DeepSeek and more, plus your own provider keys, with one OpenKey API key.",
+  "api_key_env": "OPENKEY_API_KEY",
+  "base_url": "${OPENKEY_GOOSE_BASE_URL}",
+  "env_vars": [
+    {
+      "name": "OPENKEY_GOOSE_BASE_URL",
+      "required": false,
+      "secret": false,
+      "primary": false,
+      "description": "Another OpenKey endpoint, in the /v1 form",
+      "default": "https://api.openkey.ai/v1"
+    }
+  ],
+  "dynamic_models": true,
+  "models": [
+    { "name": "openai/gpt-5-mini", "context_limit": 400000 },
+    { "name": "openai/gpt-5.5", "context_limit": 1050000 },
+    { "name": "anthropic/claude-sonnet-5", "context_limit": 1000000 },
+    { "name": "anthropic/claude-haiku-4-5", "context_limit": 200000 },
+    { "name": "google/gemini-3.5-flash", "context_limit": 1048576 },
+    { "name": "deepseek/deepseek-v3.2", "context_limit": 163840 },
+    { "name": "moonshotai/kimi-k3", "context_limit": 1048576 },
+    { "name": "qwen/qwen3-coder", "context_limit": 262144 }
+  ],
+  "supports_streaming": true,
+  "model_doc_link": "https://openkey.ai/models",
+  "setup_steps": [
+    "Sign in at https://openkey.ai/console",
+    "Open API Keys and create a key",
+    "Copy the key and paste it above"
+  ]
+}
